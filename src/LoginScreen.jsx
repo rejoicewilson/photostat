@@ -9,6 +9,9 @@ import VisibilityOffOutlined from '@mui/icons-material/VisibilityOffOutlined';
 import StorefrontOutlined from '@mui/icons-material/StorefrontOutlined';
 import KeyOutlined from '@mui/icons-material/KeyOutlined';
 import ArrowForward from '@mui/icons-material/ArrowForward';
+import Bolt from '@mui/icons-material/Bolt';
+import LayersOutlined from '@mui/icons-material/LayersOutlined';
+import VerifiedUserOutlined from '@mui/icons-material/VerifiedUserOutlined';
 import brandLogo from '../logo/Red Digital Communication Emblem.png';
 import './login.css';
 
@@ -32,6 +35,19 @@ export default function LoginScreen({lang, t, login, setLogin, busy, online, onL
         </Button>
       </div>
       <div className="auth-content">
+        <section className="auth-desktop-welcome" aria-label={lang==='en'?'Welcome':'സ്വാഗതം'}>
+          <h2><span>{lang==='en'?'Welcome to':'സ്വാഗതം'}</span><strong>e-Waves DigiCare</strong></h2>
+          <p>{lang==='en'?'A simple and secure platform to manage your digital services efficiently.':'നിങ്ങളുടെ ഡിജിറ്റൽ സേവനങ്ങൾ എളുപ്പത്തിലും സുരക്ഷിതമായും കൈകാര്യം ചെയ്യാനുള്ള സംവിധാനം.'}</p>
+          <ul>
+            <li><span><Bolt/></span>{lang==='en'?'Fast & Secure Access':'വേഗത്തിലും സുരക്ഷിതമായും പ്രവേശനം'}</li>
+            <li><span><LayersOutlined/></span>{lang==='en'?'Manage Services Easily':'സേവനങ്ങൾ എളുപ്പത്തിൽ കൈകാര്യം ചെയ്യൂ'}</li>
+            <li><span><VerifiedUserOutlined/></span>{lang==='en'?'Reliable & Trusted':'വിശ്വസനീയമായ സേവനം'}</li>
+          </ul>
+          <picture className="auth-desktop-art">
+            <source media="(min-width: 1000px)" srcSet="/desktop-desk.png"/>
+            <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt=""/>
+          </picture>
+        </section>
         <form className="auth-card" onSubmit={onSubmit}>
           <div className="auth-shop-icon"><StorefrontOutlined/></div>
           <h1>{t.signin}</h1>

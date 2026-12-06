@@ -1,0 +1,6 @@
+Tool: built-in image_gen imagegen
+Reference: user-supplied e-Waves DigiCare Login Interface.png
+Saved asset: public/desktop-desk.png
+
+Prompt:
+Use case: background-extraction. Asset for the desktop login page in the supplied reference. Extract/recreate ONLY the lower-left 3D desk vignette as a standalone transparent PNG: open silver laptop with vivid blue screen, leafy green plant in white ceramic pot, white coffee mug, blue notebook and white pen, pale blue desktop surface. Preserve the reference's soft polished 3D style, blue palette, perspective and composition. On the laptop screen preserve e-Waves DigiCare branding, white e-Waves and DigiCare below with red circular emblem. Exclude all surrounding interface, welcome copy, feature icons, sign-in card, background waves, and header. Transparent outside the vignette, isolated wide horizontal composition, no extra objects. This image is an illustration asset, not a complete webpage.
