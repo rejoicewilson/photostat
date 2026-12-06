@@ -1,0 +1,43 @@
+import {PGlite} from '@electric-sql/pglite';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const db=new PGlite();
+await db.exec(`create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key); create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$; grant usage on schema auth to authenticated; grant execute on function auth.uid() to authenticated;`);
+await db.exec(readFileSync('supabase/schema.sql','utf8'));
+const admin='00000000-0000-0000-0000-000000000001',a='00000000-0000-0000-0000-000000000002',b='00000000-0000-0000-0000-000000000003';
+for(const [id,name,role] of [[admin,'admin','admin'],[a,'staffa','staff'],[b,'staffb','staff']]){await db.query('insert into auth.users values($1)',[id]);await db.query('insert into profiles(id,username,name,role) values($1,$2,$2,$3)',[id,name,role]);}
+const category=(await db.query('select id from categories limit 1')).rows[0].id;
+async function as(id){await db.exec('reset role');await db.query("select set_config('request.jwt.claim.sub',$1,false)",[id]);await db.exec('set role authenticated');}
+async function denied(sql,params=[]){await assert.rejects(()=>db.query(sql,params));}
+await as(a);
+let entry=(await db.query("insert into entries(staff_id,category_id,description,amount,payment,created_at) values($1,$2,'Print',20,'Cash','2000-01-01') returning *",[a,category])).rows[0];
+assert.notEqual(new Date(entry.created_at).getUTCFullYear(),2000,'Client cannot backdate entries');
+await denied("insert into entries(staff_id,category_id,description,amount,payment) values($1,$2,'Other',20,'Cash')",[b,category]);
+await as(b);assert.equal((await db.query('select * from entries')).rows.length,0,'Staff cannot read other staff entries');
+assert.equal((await db.query("update entries set amount=30 where id=$1 returning id",[entry.id])).rows.length,0);
+assert.equal((await db.query('select * from activity')).rows.length,0);
+assert.equal((await db.query("update profiles set role='admin' where id=$1 returning id",[b])).rows.length,0,'Staff cannot promote themselves');
+await as(a);
+await db.query('update entries set amount=25 where id=$1',[entry.id]);
+assert.equal((await db.query('select version from entries where id=$1',[entry.id])).rows[0].version,2);
+await denied('update entries set created_at=now()-interval \'1 day\' where id=$1',[entry.id]);
+await db.exec('reset role; alter table entries disable trigger entry_guard;');
+await db.query("update entries set created_at=now()-interval '1 day' where id=$1",[entry.id]);
+await db.exec('alter table entries enable trigger entry_guard;');
+await as(a);await denied('update entries set amount=40 where id=$1',[entry.id]);
+await as(admin);
+await db.query('update entries set amount=40 where id=$1',[entry.id]);
+await denied("insert into entries(staff_id,category_id,description,amount,payment) values($1,$2,'Admin sale',1,'Cash')",[admin,category]);
+await db.query('update entries set deleted_at=now() where id=$1',[entry.id]);
+const history=(await db.query("select * from activity where entity='entries' and action='delete' and record_id=$1",[entry.id])).rows;
+assert.equal(history.length,1);assert.equal(Number(history[0].before_data.amount),40);assert.equal(history[0].actor_id,admin);
+await denied('delete from activity');
+await as(a);assert.equal((await db.query('select * from entries')).rows.length,0,'Deleted entries hidden from staff');
+const own=(await db.query("insert into entries(staff_id,category_id,description,amount,payment) values($1,$2,'Pen',10,'UPI') returning *",[a,category])).rows[0];
+assert.equal((await db.query('select soft_delete_entry($1,$2) as deleted',[own.id,own.version])).rows[0].deleted,true);
+assert.equal((await db.query('select * from entries')).rows.length,0,'Staff can soft delete their own current entry');
+await as(admin);await db.query('update profiles set active=false where id=$1',[a]);
+await as(a);assert.equal((await db.query('select * from categories')).rows.length,0);
+await denied("insert into entries(staff_id,category_id,description,amount,payment) values($1,$2,'Inactive',1,'Cash')",[a,category]);
+console.log('Database checks passed: isolation, immutable timestamps, same-day restriction, admin corrections, soft deletion, audit snapshots, no admin sales, inactive accounts.');
+await db.close();

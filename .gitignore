@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.vercel/
+.npm-cache/
+test-results/
+playwright-report/
+.playwright/
+*.log
+pytest-cache-files-*/
+releases/
