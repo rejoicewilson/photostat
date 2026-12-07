@@ -1,0 +1,308 @@
+.admin-app{min-height:100svh;background:#f4f7fd;color:#122442;font-family:'Segoe UI','Noto Sans Malayalam',sans-serif}
+.admin-app *{box-sizing:border-box}
+.admin-app button{font-family:inherit}
+.admin-topbar{height:78px;position:relative;z-index:25;padding:0 34px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(115deg,#06378f,#0059c9);border:0;color:white;box-shadow:0 2px 12px #002e7915}
+.admin-brand{display:flex;gap:12px;align-items:center}
+.admin-brand img{width:51px;height:51px;object-fit:contain;border-radius:50%;background:#fff}
+.admin-brand strong{display:block;font-size:28px;line-height:1.1;letter-spacing:-.5px}
+.admin-brand span{display:block;font-size:15px;letter-spacing:4px;margin-top:4px}
+.admin-top-actions{display:flex;align-items:center;gap:17px}
+.admin-top-actions .MuiButton-root,.admin-top-actions .MuiIconButton-root{color:#fff}
+.admin-top-actions .MuiButton-root{font-size:14px}
+.admin-user-avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;color:#0750b8;background:linear-gradient(135deg,#fff,#dcecff);font-size:21px;font-weight:700;border:1px solid #ffffffc9}
+.admin-menu-toggle.MuiIconButton-root{display:none;color:#fff}
+.admin-sidebar{position:absolute;top:78px;bottom:0;left:0;width:224px;min-height:calc(100svh - 78px);padding:30px 16px;background:white;border-right:1px solid #e4eaf4;display:flex;flex-direction:column;gap:0}
+.admin-nav-caption{font-size:11px;letter-spacing:1.7px;color:#8591a5;margin:5px 15px 22px}
+.admin-navigation{display:flex;flex-direction:column;gap:9px;margin:0}
+.admin-navigation button{border:0;border-radius:12px;background:transparent;display:flex;align-items:center;gap:14px;text-align:left;padding:15px;color:#64758e;font-size:15px;cursor:pointer}
+.admin-navigation button svg{font-size:24px}
+.admin-navigation button:hover{background:#f3f7ff}
+.admin-navigation button.is-active{background:linear-gradient(110deg,#e8f1ff,#f4f8ff);color:#0055d4;font-weight:700;box-shadow:inset 3px 0 #087aff}
+.admin-sidebar-user{margin-top:auto;padding:22px 10px 8px;border-top:1px solid #eaf0f7;display:flex;align-items:center;gap:12px}
+.admin-sidebar-user b{font-size:14px}
+.admin-sidebar-user small{display:block;color:#8390a4;font-size:12px;margin-top:4px}
+.admin-body{margin-left:224px}
+.admin-hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#0647ae,#0475ef);color:#fff;padding:27px 34px 51px}
+.admin-hero:after{content:'';position:absolute;right:-40px;top:-100px;width:540px;height:360px;border-radius:48%;transform:rotate(-22deg);background:linear-gradient(135deg,#369bff80,#0966d000);pointer-events:none}
+.admin-hero-inner{position:relative;z-index:1;max-width:1360px;margin:auto}
+.admin-eyebrow{font-size:12px;font-weight:700;letter-spacing:2.4px;opacity:.92;margin-bottom:13px}
+.admin-hero-row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.admin-page-title{display:flex;align-items:center;gap:17px}
+.admin-page-icon{width:54px;height:54px;flex-shrink:0;background:linear-gradient(135deg,#248eff,#0060f4);border-radius:14px;display:grid;place-items:center;box-shadow:0 4px 12px #003ca31a}
+.admin-page-icon svg{font-size:35px}
+.admin-page-title h1{font-size:31px;font-weight:750;letter-spacing:-.6px;line-height:1.2;margin:0 0 5px}
+.admin-page-title p{margin:0;font-size:14px;line-height:1.5;color:#eaf3ff}
+.admin-date{display:flex;align-items:center;gap:10px;flex-shrink:0;background:#f6fbff;color:#19365e;padding:11px 17px;border-radius:26px;font-size:14px;font-weight:600;box-shadow:0 5px 18px #0050be18}
+.admin-date svg{font-size:22px}
+.admin-content{position:relative;z-index:2;max-width:1428px;margin:-27px auto 0;padding:0 34px 28px}
+.admin-panel{background:#fff;border:1px solid #e9eef6;border-radius:19px;box-shadow:0 5px 15px #1c3d6b09,0 2px 4px #142a4c04;padding:23px 25px;margin-bottom:22px}
+.admin-section-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
+.admin-section-heading h2{display:flex;align-items:center;gap:12px;margin:0;font-size:19px;font-weight:700;line-height:1.4;color:#16233a}
+.admin-section-heading h2 svg{color:#0056ce;font-size:26px}
+.admin-section-heading .MuiButton-contained{box-shadow:0 5px 14px #0053c51a;background:linear-gradient(110deg,#075ac5,#003fa8);border-radius:11px;font-family:inherit;white-space:nowrap}
+.admin-filters .admin-section-heading{margin-bottom:15px}
+.admin-pdf.MuiButton-root{padding:9px 17px;font-size:14px}
+.admin-periods{display:flex;gap:10px;margin:0 0 24px}
+.admin-periods .MuiButton-root{padding:8px 21px;border-radius:12px;background:#f0f5ff;font-size:14px;color:#064db9;line-height:1.5}
+.admin-periods .MuiButton-root.is-active{color:#fff;background:linear-gradient(110deg,#075aca,#003fae);box-shadow:0 5px 12px #0050c21a}
+.admin-filter-fields{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:19px 20px}
+.admin-filter-date{grid-column:span 3}
+.admin-select{grid-column:span 2}
+.admin-filter-fields .MuiOutlinedInput-root{border-radius:12px;min-height:49px;background:#fff;font-family:inherit}
+.admin-filter-fields .MuiInputBase-input{font-size:15px}
+.admin-filter-fields .MuiOutlinedInput-notchedOutline{border-color:#ccd5e5}
+.admin-filter-fields .MuiInputLabel-root{font-family:inherit;color:#5b6d88}
+.admin-field-icon{color:#64758f;margin-right:9px;font-size:23px!important;flex-shrink:0}
+.admin-filter-fields .MuiSelect-select{padding-left:0}
+.admin-apply.MuiButton-root{grid-column:1/-1;min-height:47px;border-radius:12px;background:linear-gradient(110deg,#0759c7,#003f9f);font-family:inherit;font-size:16px;box-shadow:none}
+.admin-apply .MuiSvgIcon-root{font-size:24px}
+.admin-results.is-loading{opacity:.45;pointer-events:none}
+.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:22px}
+.admin-stat{display:flex;align-items:center;gap:14px;border-radius:17px;background:linear-gradient(115deg,#eaf2ff,#f7faff);border:1px solid #edf2f9;border-left:3px solid #0972ff;padding:20px 17px;box-shadow:0 4px 10px #1c3d6b07;min-width:0}
+.admin-stat-icon{width:54px;height:54px;flex-shrink:0;border-radius:50%;background:#d4e6ff;color:#006cff;display:grid;place-items:center}
+.admin-stat-icon svg{font-size:29px}
+.admin-stat h2{font-size:14px;line-height:1.4;margin:0 0 5px;color:#0751bd;font-weight:650}
+.admin-stat strong{display:block;white-space:nowrap;font-size:27px;line-height:1.3;font-weight:750;letter-spacing:-.8px;color:#121d30}
+.admin-stat small{display:block;font-size:10px;color:#61748f;margin-top:7px;line-height:1.5;white-space:nowrap}
+.admin-stat.green{background:linear-gradient(115deg,#effcf4,#f6fff9);border-left-color:#13b46c}
+.admin-stat.green .admin-stat-icon{background:#d3f3e2;color:#0aa65b}
+.admin-stat.red{background:linear-gradient(115deg,#fff1f2,#fff9f9);border-left-color:#f23460}
+.admin-stat.red .admin-stat-icon{background:#ffdde3;color:#e43259}
+.admin-stat.purple{background:linear-gradient(115deg,#f5efff,#fcfaff);border-left-color:#9444ff}
+.admin-stat.purple .admin-stat-icon{background:#e9dbff;color:#8a39f8}
+.admin-stat:not(.blue) h2{color:#233047}
+.admin-breakdowns{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.admin-breakdown .admin-section-heading{padding-bottom:14px;margin-bottom:0;border-bottom:1px solid #eaf0f7}
+.admin-breakdown-item{padding:14px 0 3px}
+.admin-breakdown-item>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:15px}
+.admin-breakdown-item b{color:#17243c;white-space:nowrap}
+.admin-progress-row{display:flex;align-items:center;gap:12px;margin-top:12px}
+.admin-progress-row>span{font-size:12px;color:#64758f;width:36px;text-align:right}
+.admin-progress-track{background:#eaf0fd;border-radius:20px;overflow:hidden;height:10px;flex:1}
+.admin-progress-track>span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#007dff,#0756f8)}
+.admin-breakdown.category_id .admin-progress-track>span{background:linear-gradient(90deg,#9b3aff,#6d2cf1)}
+.admin-chart-panel{display:flex;align-items:center;gap:30px;padding:23px 32px}
+.admin-donut{width:126px;height:126px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;box-shadow:inset 0 0 0 1px #ffffff40}
+.admin-donut>div{width:100px;height:100px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:8px}
+.admin-donut strong{font-size:20px;line-height:1.4;max-width:100%;overflow-wrap:anywhere;letter-spacing:-.5px}
+.admin-donut span{font-size:11px;color:#6e7d94;line-height:1.4;max-width:85px}
+.admin-chart-legend{display:flex;flex:1;flex-direction:column;gap:17px;border-left:1px solid #e5eaf4;padding-left:28px;min-width:0}
+.admin-chart-legend>div{display:flex;align-items:center;gap:12px;font-size:14px;flex-wrap:wrap}
+.admin-legend-dot{width:14px;height:14px;flex-shrink:0;border-radius:4px}
+.admin-chart-legend b{margin-left:auto;white-space:nowrap;font-size:14px}
+.admin-chart-legend small{font-weight:400;color:#64758f}
+.admin-entry-list{display:flex;flex-direction:column;gap:12px}
+.admin-entry{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:20px;align-items:center;background:linear-gradient(110deg,#f4f7ff,#f8faff);border:1px solid #edf1fa;padding:17px 19px;border-radius:14px}
+.admin-entry-info h3{font-size:16px;line-height:1.5;margin:0 0 3px;font-weight:650;color:#17233b;overflow-wrap:anywhere}
+.admin-entry-info p{font-size:13px;color:#61718b;margin:0 0 3px;line-height:1.5}
+.admin-entry-info p span{padding:0 4px}
+.admin-entry-info time{font-size:12px;color:#76859b}
+.admin-payment.MuiChip-root{border-color:#1665e9;color:#0758ca;font-family:inherit;font-size:13px;background:white}
+.admin-payment.cash.MuiChip-root{color:#108352;border-color:#85c3a6}
+.admin-entry-amount{font-size:19px;white-space:nowrap;color:#15233a;letter-spacing:-.3px}
+.admin-entry-actions{display:flex;border-left:1px solid #dde5f2;padding-left:12px;gap:4px}
+.admin-entry-actions .MuiIconButton-root{color:#0657c3}
+.admin-entry-actions .MuiIconButton-colorSecondary{color:#ee2151}
+.admin-entry-actions svg{font-size:22px}
+.admin-range{color:#75849b;font-size:13px}
+.admin-empty{padding:40px 15px;text-align:center;color:#8390a5;font-size:14px}
+.admin-empty>svg{font-size:32px}
+.admin-empty-copy{font-size:14px;color:#8190a5;margin:20px 0 8px}
+.admin-muted{color:#8190a5}
+.admin-footer{display:flex;justify-content:space-between;color:#8a98ae;font-size:12px;padding:4px 3px}
+.admin-staff-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:20px}
+.admin-person-card{border:1px solid #e2eaf7;border-radius:16px;padding:22px;background:linear-gradient(135deg,#fff,#f8fbff)}
+.admin-person-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.admin-person-avatar{display:grid;place-items:center;width:49px;height:49px;background:#e4eeff;color:#0858c7;font-size:23px;font-weight:600;border-radius:15px}
+.admin-person-card h3{font-size:18px;margin:0 0 5px}
+.admin-person-card p{font-size:14px;color:#7b8ba4;margin:0 0 22px}
+.admin-person-actions{display:flex;flex-wrap:wrap;gap:10px}
+.admin-person-actions .MuiButton-root{border-radius:9px;font-family:inherit;font-size:12px}
+.admin-category-list{display:flex;flex-direction:column;gap:12px}
+.admin-category-list article{display:flex;align-items:center;gap:17px;border:1px solid #e5ecf6;border-radius:14px;padding:18px;background:#fbfcff}
+.admin-category-icon{display:grid;place-items:center;background:#e9f1ff;border-radius:12px;width:45px;height:45px;flex-shrink:0;color:#085bcf}
+.admin-category-list article>div:nth-child(2){flex:1}
+.admin-category-list h3{font-size:16px;margin:0 0 5px;line-height:1.4}
+.admin-category-list p{font-size:13px;color:#7b8ba3;margin:0;line-height:1.6}
+.admin-category-actions{display:flex;gap:5px}
+.admin-category-actions .MuiButton-root{font-family:inherit}
+.admin-audit{border-top:1px solid #e9eff8;padding:17px 0}
+.admin-audit summary{display:flex;align-items:center;gap:14px;cursor:pointer}
+.admin-audit-icon{display:grid;place-items:center;flex-shrink:0;border-radius:12px;width:42px;height:42px;background:#edf3ff;color:#0861db}
+.admin-audit summary b{display:block;font-size:15px}
+.admin-audit summary div>span{display:block;font-size:12px;color:#7b8ba3;margin-top:6px}
+.admin-audit-snapshots{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:20px;background:#f6f9ff;border-radius:12px;margin-top:17px}
+.admin-audit-snapshots h3{font-size:15px;margin:0 0 14px}
+.admin-audit-snapshots dl{margin:0}
+.admin-audit-snapshots dl>div{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;font-size:13px;padding:6px 0}
+.admin-audit-snapshots dt{color:#7c8ba2}
+.admin-audit-snapshots dd{margin:0;color:#253c60;overflow-wrap:anywhere}
+.admin-pagination{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.admin-bottom-nav{display:none}
+.admin-drawer-backdrop{position:fixed;z-index:1200;inset:0;background:#0e254c66}
+.admin-drawer{width:min(85vw,300px);height:100%;background:#fff;padding:20px;box-shadow:10px 0 40px #001b4b22}
+.admin-drawer-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;color:#0757c4}
+.admin-drawer>.MuiButton-root{margin-top:25px}
+.admin-drawer .admin-navigation{display:flex}
+@media(min-width:1550px){.admin-stats{gap:22px}
+.admin-stat{padding:23px 21px}
+.admin-stat strong{font-size:33px}
+.admin-stat small{font-size:12px}
+.admin-stat-icon{width:62px;height:62px}
+.admin-stat h2{font-size:16px}
+}
+@media(max-width:1250px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.admin-stat small{font-size:12px}
+.admin-stat strong{font-size:30px}
+.admin-stat-icon{width:58px;height:58px}
+.admin-stat{padding:20px}
+.admin-hero{padding-left:25px;padding-right:25px}
+.admin-content{padding-left:25px;padding-right:25px}
+.admin-topbar{padding:0 25px}
+.admin-sidebar{width:205px}
+.admin-body{margin-left:205px}
+.admin-entry{gap:13px}
+.admin-chart-legend>div{font-size:13px}
+}
+@media(max-width:900px){.admin-sidebar{display:none}
+.admin-body{margin-left:0}
+.admin-menu-toggle.MuiIconButton-root{display:inline-flex;margin-left:-8px}
+.admin-topbar{height:76px;gap:14px;padding:0 24px}
+.admin-brand{margin-right:auto}
+.admin-brand img{width:48px;height:48px}
+.admin-brand strong{font-size:25px}
+.admin-brand span{font-size:13px;letter-spacing:3.4px}
+.admin-top-actions{gap:12px}
+.admin-top-signout.MuiIconButton-root{display:none}
+.admin-hero{padding:24px 24px 49px}
+.admin-page-title h1{font-size:31px}
+.admin-content{padding:0 20px 105px}
+.admin-panel{border-radius:20px;padding:22px 24px;margin-bottom:20px}
+.admin-stats{gap:17px;margin-bottom:20px}
+.admin-stat{padding:21px 18px}
+.admin-stat strong{font-size:29px}
+.admin-stat h2{font-size:15px}
+.admin-stat small{font-size:11px}
+.admin-breakdowns{grid-template-columns:1fr;gap:0}
+.admin-chart-panel{padding:24px 30px}
+.admin-entries .admin-section-heading{align-items:flex-start}
+.admin-bottom-nav{display:flex;position:fixed;z-index:30;bottom:0;left:0;right:0;justify-content:space-around;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(15px);border-top:1px solid #e5ebf6;box-shadow:0 -4px 16px #1e3e7408;gap:5px}
+.admin-bottom-nav button{flex:1;border:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;min-height:62px;padding:7px 3px;border-radius:14px;color:#6b7b94;background:none;font-size:13px;cursor:pointer}
+.admin-bottom-nav svg{font-size:27px}
+.admin-bottom-nav button.is-active{background:#eaf2ff;color:#005ae3;font-weight:600}
+.admin-entry-info h3{font-size:17px}
+}
+@media(max-width:600px){.admin-topbar{height:70px;padding:0 16px;gap:8px}
+.admin-brand{gap:8px}
+.admin-brand img{width:40px;height:40px}
+.admin-brand strong{font-size:22px}
+.admin-brand span{font-size:11px;letter-spacing:3px}
+.admin-top-actions{gap:8px}
+.admin-language.MuiButton-root{min-width:32px;padding:4px}
+.admin-language .MuiButton-startIcon{margin:0}
+.admin-language>span:not(.MuiButton-startIcon):not(.MuiTouchRipple-root){display:none}
+.admin-user-avatar{width:34px;height:34px;font-size:19px}
+.admin-menu-toggle svg{font-size:25px}
+.admin-hero{padding:21px 18px 45px}
+.admin-eyebrow{font-size:11px;letter-spacing:2px;margin-bottom:13px}
+.admin-page-title{gap:12px;align-items:flex-start}
+.admin-page-icon{width:43px;height:43px;border-radius:11px}
+.admin-page-icon svg{font-size:29px}
+.admin-page-title h1{font-size:28px;margin-bottom:5px}
+.admin-page-title p{font-size:12px;max-width:240px}
+.admin-hero-row{align-items:flex-start;gap:10px}
+.admin-date{padding:8px 10px;font-size:11px;gap:6px;margin-top:3px}
+.admin-date svg{font-size:18px}
+.admin-content{padding:0 12px 105px}
+.admin-panel{padding:18px 16px;border-radius:18px;margin-bottom:16px}
+.admin-section-heading{gap:10px;margin-bottom:17px}
+.admin-section-heading h2{font-size:17px;gap:9px}
+.admin-section-heading h2 svg{font-size:23px}
+.admin-pdf.MuiButton-root{padding:7px 10px;font-size:12px;min-width:0}
+.admin-pdf .MuiButton-startIcon{margin-right:5px}
+.admin-pdf .MuiButton-startIcon svg{font-size:20px}
+.admin-periods{gap:7px;margin-bottom:23px}
+.admin-periods .MuiButton-root{font-size:12px;min-width:0;flex:1;padding:8px 10px;border-radius:10px}
+.admin-filter-fields{gap:18px 12px}
+.admin-filter-fields .MuiOutlinedInput-root{min-height:47px;border-radius:11px}
+.admin-filter-fields .MuiInputBase-input{font-size:13px;min-width:0}
+.admin-filter-fields .MuiInputLabel-root{font-size:13px}
+.admin-filter-date input{padding:14px 10px}
+.admin-field-icon{font-size:20px!important;margin-right:5px}
+.admin-filter-fields .MuiSelect-select{padding-right:25px}
+.admin-apply.MuiButton-root{font-size:15px;min-height:44px}
+.admin-stats{gap:12px;margin-bottom:16px}
+.admin-stat{gap:9px;padding:17px 11px;border-radius:15px;align-items:flex-start}
+.admin-stat-icon{width:37px;height:37px}
+.admin-stat-icon svg{font-size:23px}
+.admin-stat h2{font-size:12px;margin-bottom:6px}
+.admin-stat strong{font-size:23px;letter-spacing:-.7px}
+.admin-stat small{font-size:9px;white-space:normal;line-height:1.6;margin-top:6px}
+.admin-breakdown .admin-section-heading{padding-bottom:13px}
+.admin-breakdown-item>div:first-child{font-size:14px}
+.admin-progress-track{height:9px}
+.admin-chart-panel{gap:17px;flex-wrap:wrap;padding:19px}
+.admin-donut{width:108px;height:108px}
+.admin-donut>div{width:84px;height:84px}
+.admin-donut strong{font-size:17px}
+.admin-donut span{font-size:10px}
+.admin-chart-legend{padding-left:16px;gap:12px;min-width:140px}
+.admin-chart-legend>div{gap:7px;font-size:12px}
+.admin-chart-legend b{font-size:12px;margin-left:21px;white-space:normal}
+.admin-chart-legend small{white-space:nowrap}
+.admin-legend-dot{width:12px;height:12px}
+.admin-range{font-size:10px;max-width:145px;text-align:right;line-height:1.6}
+.admin-entry{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:15px 13px;border-radius:12px}
+.admin-entry-info{grid-column:1/-1}
+.admin-entry-info h3{font-size:16px}
+.admin-entry-info p{font-size:12px}
+.admin-entry-info time{font-size:11px}
+.admin-entry .admin-payment{grid-row:2;justify-self:start;max-width:max-content}
+.admin-entry-amount{grid-column:1;grid-row:3;font-size:20px}
+.admin-entry-actions{grid-column:2;grid-row:2/4;padding-left:11px}
+.admin-entry-actions svg{font-size:23px}
+.admin-entry-actions .MuiIconButton-root{padding:9px}
+.admin-staff-grid{grid-template-columns:1fr}
+.admin-person-card{padding:20px}
+.admin-person-actions .MuiButton-root{font-size:13px}
+.admin-category-list article{gap:11px;flex-wrap:wrap;padding:15px}
+.admin-category-icon{width:37px;height:37px;border-radius:10px}
+.admin-category-list article>div:nth-child(2){flex:1;min-width:145px}
+.admin-category-list h3{font-size:14px}
+.admin-category-list p{font-size:12px}
+.admin-category-actions{width:100%;justify-content:flex-end;border-top:1px solid #edf1f7;padding-top:8px;margin-top:4px}
+.admin-category-actions .MuiButton-root{font-size:13px}
+.admin-audit summary b{font-size:13px}
+.admin-audit summary div>span{font-size:11px;line-height:1.6}
+.admin-audit-snapshots{grid-template-columns:1fr;padding:14px;gap:12px}
+.admin-audit-snapshots dl>div{font-size:12px}
+.admin-bottom-nav{padding-left:7px;padding-right:7px;gap:3px}
+.admin-bottom-nav button{font-size:11px;min-height:60px;line-height:1.4}
+.admin-bottom-nav svg{font-size:25px}
+}
+@media(max-width:380px){.admin-brand strong{font-size:20px}
+.admin-brand img{width:35px;height:35px}
+.admin-top-actions{gap:4px}
+.admin-hero-row{flex-wrap:wrap}
+.admin-date{margin-left:55px}
+.admin-stat{gap:7px;padding:14px 9px}
+.admin-stat-icon{width:31px;height:31px}
+.admin-stat strong{font-size:20px}
+.admin-section-heading{flex-wrap:wrap}
+.admin-chart-legend{border-left:0;padding-left:0}
+.admin-select{grid-column:span 3}
+.admin-select:last-of-type{grid-column:1/-1}
+}
+.admin-brand{width:auto}
+.admin-top-actions{width:auto;justify-content:flex-end}
+.admin-stat>div{min-width:0;flex:1}
+.admin-stat strong{white-space:normal;overflow-wrap:anywhere}
+.admin-topbar{position:sticky;top:0}
+.admin-sidebar{position:fixed}
+@media(max-width:600px){.admin-stat small{font-size:10px}}
+@media(max-width:600px){
+ .admin-malayalam .admin-filters .admin-section-heading{flex-wrap:wrap;align-items:flex-start}
+ .admin-malayalam .admin-pdf.MuiButton-root{width:100%;justify-content:center;font-size:14px}
+ .admin-malayalam .admin-select{grid-column:span 3}
+ .admin-malayalam .admin-select:last-of-type{grid-column:1/-1}
+}

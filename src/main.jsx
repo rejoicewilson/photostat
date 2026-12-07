@@ -5,6 +5,8 @@ import {ReceiptLong,Dashboard,People,Category,History,Logout,Add,Download,Search
 import {words} from './i18n';
 import './style.css';
 import LoginScreen from './LoginScreen';
+import AdminWorkspace from './AdminWorkspace';
+import {day, stamp, money, sum, group} from './reporting';
 import brandLogo from '../logo/Red Digital Communication Emblem.png';
 import '@fontsource/noto-sans-malayalam/400.css';
 import '@fontsource/noto-sans-malayalam/500.css';
@@ -21,12 +23,6 @@ async function api(path,method='GET',body,retry=true){
  }
  const data=await r.json();if(!r.ok)throw new Error(typeof data.detail==='string'?data.detail:'Check the entered details and try again.');return data;
 }
-function day(value=new Date()){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(value);}
-function stamp(value){return new Date(value).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'});}
-const money=v=>'₹'+(Number(v)||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
-const cents=v=>Math.round(Number(v)*100);
-const sum=rows=>rows.reduce((n,r)=>n+cents(r.amount),0)/100;
-function group(rows,key){return Object.entries(rows.reduce((a,r)=>{a[r[key]]=(a[r[key]]||0)+cents(r.amount);return a;},{})).map(([id,total])=>({id,total:total/100}));}
 const emptyEntry={category_id:'',description:'',amount:'',payment:'Cash'};
 
 function App(){
@@ -71,7 +67,18 @@ function App(){
  const select=(label,value,onChange,options)=><TextField select label={label} value={value} onChange={e=>onChange(e.target.value)} size="small" fullWidth>{options.map(([v,l])=><MenuItem key={v} value={v}>{l}</MenuItem>)}</TextField>;
  const header=<div className="brand"><div className="brand-mark"><img src={brandLogo} alt="e-Waves DigiCare logo"/></div><div><strong>e-Waves</strong><span>DigiCare</span></div></div>;
  if(boot)return <div className="boot"><CircularProgress/></div>;
- return <><div className="app-shell">{user?<>
+ return <><div className="app-shell">{user?(isAdmin?<AdminWorkspace
+    user={user} lang={lang} t={t} tab={tab} rows={rows} cats={cats} staff={staff}
+    activity={activity} offset={offset} filters={filters} applied={applied}
+    loading={loading} busy={busy} online={online} catName={catName} staffName={staffName}
+    onTab={selectTab} onLanguage={changeLang} onFilters={setFilters} onApply={loadEntries}
+    onPreset={preset} onPdf={downloadPdf} onEdit={openEntry}
+    onDelete={row=>{setForm(row);setDialog('delete');}}
+    onDialog={(kind,value)=>{setForm(value);setDialog(kind);}} onActivity={loadActivity}
+    onSignout={()=>action(async()=>{try{await api('/logout','POST');}finally{storeSession(null);setUser(null);setRows([]);}})}
+    onToggleStaff={person=>action(async()=>{await api('/staff/'+person.id,'PATCH',{active:!person.active});setStaff(await api('/staff'));})}
+    onToggleCategory={category=>action(async()=>{await api('/categories/'+category.id,'PATCH',{name:category.name,name_ml:category.name_ml,active:!category.active});setCats(await api('/categories'));})}
+  />:<>
   <aside>{header}<div className="workspace-label">{isAdmin?'SHOP MANAGEMENT':'STAFF WORKSPACE'}</div><nav>{(isAdmin?[['reports',Dashboard],['staff',People],['categories',Category],['activity',History]]:[['entries',ReceiptLong]]).map(([key,Icon])=><button key={key} className={tab===key?'selected':''} onClick={()=>selectTab(key)}><Icon/>{t[key]}</button>)}</nav><div className="sidebar-bottom"><span className="avatar">{user.name[0]}</span><div><b>{user.name}</b><small>{user.username}</small></div><button title={t.signout} onClick={()=>action(async()=>{try{await api('/logout','POST');}finally{storeSession(null);setUser(null);setRows([]);}})}><Logout/></button></div></aside>
   <div className="main-area"><header><span>{isAdmin?'e-Waves DigiCare / ':''}{t[tab]}</span><div><Button startIcon={<Translate/>} onClick={changeLang}>{lang==='en'?'മലയാളം':'English'}</Button><Chip size="small" label={stamp(new Date()).split(',')[0]}/></div></header><main>
   {!online&&<Alert severity="warning">{t.offline}</Alert>}
@@ -86,7 +93,7 @@ function App(){
   {tab==='activity'&&<section className="panel"><h3>{t.activity}</h3>{loading?<CircularProgress/>:activity.map(a=><details className="audit" key={a.id}><summary><b>{staffName(a.actor_id)}</b> · {a.action} · {a.entity}<span>{stamp(a.created_at)}</span></summary><div className="audit-changes">{[a.before_data,a.after_data].map((value,i)=><div key={i}><b>{i===0?(lang==='ml'?'മുമ്പ്':'Before'):(lang==='ml'?'ശേഷം':'After')}</b>{value&&Object.entries(value).filter(([k])=>!['id','created_at','updated_at'].includes(k)).map(([k,v])=><p key={k}><strong>{k}</strong>: {k==='category_id'?catName(v):k==='staff_id'?staffName(v):String(v??'—')}</p>)}</div>)}</div></details>)}<div className="pagination"><Button disabled={loading||offset===0} onClick={()=>loadActivity(Math.max(0,offset-100))}>{t.previous}</Button><Button disabled={loading||activity.length<100} onClick={()=>loadActivity(offset+100)}>{t.next}</Button></div></section>}
   <footer>e-Waves DigiCare · Pattambi <span>IST · {lang==='en'?'Every service you ever need in one place':'എല്ലാ സേവനങ്ങളും ഒരിടത്ത്'}</span></footer>
   </main></div>
- </>:<LoginScreen lang={lang} t={t} login={login} setLogin={setLogin} busy={busy} online={online} onLanguage={changeLang} onSubmit={e=>{e.preventDefault();action(async()=>{storeSession(await api('/login','POST',login));await initialize();});}} onRecover={()=>action(async()=>{await api('/recover','POST');setNotice(t.recoverySent);})}/>}</div>
+ </>):<LoginScreen lang={lang} t={t} login={login} setLogin={setLogin} busy={busy} online={online} onLanguage={changeLang} onSubmit={e=>{e.preventDefault();action(async()=>{storeSession(await api('/login','POST',login));await initialize();});}} onRecover={()=>action(async()=>{await api('/recover','POST');setNotice(t.recoverySent);})}/>}</div>
  <Dialog open={!!dialog} onClose={()=>!busy&&setDialog(null)} fullWidth maxWidth="sm"><DialogTitle>{dialog==='entry'?(form.id?t.edit:t.add):dialog==='staff'?t.newstaff:dialog==='reset'?t.reset:dialog==='delete'?t.delete:t.category}</DialogTitle><DialogContent><div className="dialog-fields">{dialog==='entry'&&<><p className="muted">{t.recordhint}</p>{select(t.category,form.category_id,v=>entryChange('category_id',v),cats.filter(c=>c.active||c.id===form.category_id).map(c=>[c.id,catName(c.id)]))}<TextField label={t.description} value={form.description||''} inputProps={{maxLength:200}} onChange={e=>entryChange('description',e.target.value)}/><TextField label={t.amount} type="number" value={form.amount||''} inputProps={{min:0.01,max:9999999,step:0.01}} onChange={e=>entryChange('amount',e.target.value)}/>{select(t.payment,form.payment,v=>entryChange('payment',v),[['Cash',t.Cash],['UPI',t.UPI]])}</>}{dialog==='staff'&&<>{field(t.name,'name')}{field(t.username,'username')}{field(t.newpassword,'password','password')}</>}{dialog==='reset'&&field(t.newpassword,'password','password')}{dialog==='category'&&<>{field(t.english,'name')}{field(t.malayalam,'name_ml')}</>}{dialog==='delete'&&<p>{t.confirm}<br/><b>{form.description} · {money(form.amount)}</b></p>}</div></DialogContent><DialogActions><Button disabled={busy} onClick={()=>setDialog(null)}>{t.cancel}</Button><Button variant="contained" color={dialog==='delete'?'secondary':'primary'} disabled={busy||!online} onClick={saveDialog}>{busy?t.loading:dialog==='delete'?t.delete:t.save}</Button></DialogActions></Dialog>
  <Dialog open={!!(recovery&&user&&isAdmin)} fullWidth maxWidth="sm"><DialogTitle>{t.updatepassword}</DialogTitle><DialogContent><TextField fullWidth type="password" label={t.newpassword} value={form.password||''} onChange={e=>setForm({...form,password:e.target.value})} margin="normal"/></DialogContent><DialogActions><Button disabled={busy} onClick={()=>action(async()=>{await api('/password','POST',{password:form.password});setRecovery(false);setForm({});history.replaceState(null,'','/');})}>{t.save}</Button></DialogActions></Dialog>
  <Snackbar open={!!error} autoHideDuration={10000} onClose={()=>setError('')}><Alert severity="error" onClose={()=>setError('')}>{error}</Alert></Snackbar><Snackbar open={!!notice} autoHideDuration={4000} onClose={()=>setNotice('')}><Alert severity="success">{notice}</Alert></Snackbar>
