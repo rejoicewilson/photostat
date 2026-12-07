@@ -73,6 +73,23 @@ test('staff mobile cards and fixed record action work on small phones',async({pa
  }
 });
 
+test('staff reference design displays the real empty state and keeps date filters usable',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await mock(page);
+ await page.route('**/api/entries?**',route=>route.fulfill({json:[]}));
+ await page.getByRole('button',{name:'This month',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'No entries found',exact:true})).toBeVisible();
+ await expect(page.getByLabel('From',{exact:true})).toHaveValue(today.slice(0,7)+'-01');
+ await expect(page.locator('.mobile-records-heading h2')).toHaveText('Entries0');
+ await page.screenshot({path:'test-results/staff-reference-empty.png',fullPage:true});
+ await page.getByRole('button',{name:'മലയാളം',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'എൻട്രികളൊന്നും കണ്ടെത്തിയില്ല',exact:true})).toBeVisible();
+ for(const width of [320,390,750]){
+  await page.setViewportSize({width,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ }
+});
+
 test('admin reports adapt to mobile and preserve filters, chart totals and navigation',async({page})=>{
  await page.setViewportSize({width:1440,height:1000});
  await mock(page,'admin');
