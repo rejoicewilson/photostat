@@ -9,6 +9,8 @@ import {words} from './i18n';
 import './style.css';
 import LoginScreen from './LoginScreen';
 import AdminWorkspace from './AdminWorkspace';
+import StaffMobile from './StaffMobile';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import {day, stamp, money, sum, group} from './reporting';
 import brandLogo from '../logo/Red Digital Communication Emblem.png';
 import '@fontsource/noto-sans-malayalam/400.css';
@@ -29,6 +31,7 @@ async function api(path,method='GET',body,retry=true){
 const emptyEntry={category_id:'',description:'',amount:'',payment:'Cash'};
 
 function App(){
+ const phone=useMediaQuery('(max-width:750px)');
  const [lang,setLang]=useState(localStorage.getItem('ewaves-language')||'en'),t=words[lang];
  const [user,setUser]=useState(null),[boot,setBoot]=useState(!!session),[tab,setTab]=useState('reports'),[error,setError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[online,setOnline]=useState(navigator.onLine);
  const [cats,setCats]=useState([]),[staff,setStaff]=useState([]),[rows,setRows]=useState([]),[activity,setActivity]=useState([]),[offset,setOffset]=useState(0),[loading,setLoading]=useState(false);
@@ -81,7 +84,9 @@ function App(){
     onSignout={()=>action(async()=>{try{await api('/logout','POST');}finally{storeSession(null);setUser(null);setRows([]);}})}
     onToggleStaff={person=>action(async()=>{await api('/staff/'+person.id,'PATCH',{active:!person.active});setStaff(await api('/staff'));})}
     onToggleCategory={category=>action(async()=>{await api('/categories/'+category.id,'PATCH',{name:category.name,name_ml:category.name_ml,active:!category.active});setCats(await api('/categories'));})}
-  />:<>
+  />:phone?<StaffMobile user={user} lang={lang} t={t} online={online} rows={rows.map(row=>({...row,categoryName:catName(row.category_id)}))} filters={filters} applied={applied} loading={loading}
+   onLanguage={changeLang} onSignout={()=>action(async()=>{try{await api('/logout','POST');}finally{storeSession(null);setUser(null);setRows([]);}})}
+   onFilters={setFilters} onApply={()=>loadEntries()} onPreset={preset} onEdit={openEntry} onDelete={row=>{setForm(row);setDialog('delete');}}/>:<>
   <aside>{header}<div className="workspace-label">{isAdmin?'SHOP MANAGEMENT':'STAFF WORKSPACE'}</div><nav>{(isAdmin?[['reports',Dashboard],['staff',People],['categories',Category],['activity',History]]:[['entries',ReceiptLong]]).map(([key,Icon])=><button key={key} className={tab===key?'selected':''} onClick={()=>selectTab(key)}><Icon/>{t[key]}</button>)}</nav><div className="sidebar-bottom"><span className="avatar">{user.name[0]}</span><div><b>{user.name}</b><small>{user.username}</small></div><button title={t.signout} onClick={()=>action(async()=>{try{await api('/logout','POST');}finally{storeSession(null);setUser(null);setRows([]);}})}><Logout/></button></div></aside>
   <div className="main-area"><header><span>{isAdmin?'e-Waves DigiCare / ':''}{t[tab]}</span><div><Button startIcon={<Translate/>} onClick={changeLang}>{lang==='en'?'മലയാളം':'English'}</Button><Chip size="small" label={stamp(new Date()).split(',')[0]}/></div></header><main>
   {!online&&<Alert severity="warning">{t.offline}</Alert>}

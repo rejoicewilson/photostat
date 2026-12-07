@@ -47,6 +47,32 @@ for(const role of ['admin','staff'])test(`${role} month preset sets valid dates 
  await expect(page.getByLabel('To',{exact:true})).toHaveValue(today);
 });
 
+test('staff mobile cards and fixed record action work on small phones',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await mock(page);
+ await expect(page.locator('.mobile-entry-card').getByText('Photocopy',{exact:true})).toBeVisible();
+ await expect(page.locator('.mobile-entry-card').getByText('₹20.00',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Record entry',exact:true}).click();
+ await expect(page.getByRole('dialog')).toBeVisible();
+ await page.getByRole('button',{name:'Cancel',exact:true}).click();
+ await page.getByRole('button',{name:'Edit: Photocopy',exact:true}).click();
+ await expect(page.getByLabel('Service / item name')).toHaveValue('Photocopy');
+ await page.getByRole('button',{name:'Cancel',exact:true}).click();
+ for(const width of [320,390,750]){
+  await page.setViewportSize({width,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ }
+ await page.setViewportSize({width:390,height:844});
+ await page.screenshot({path:'test-results/staff-mobile-modern.png',fullPage:true});
+ await page.getByRole('button',{name:'മലയാളം',exact:true}).click();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ await page.screenshot({path:'test-results/staff-mobile-modern-ml.png',fullPage:true});
+ for(const width of [320,390,750]){
+  await page.setViewportSize({width,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ }
+});
+
 test('admin reports adapt to mobile and preserve filters, chart totals and navigation',async({page})=>{
  await page.setViewportSize({width:1440,height:1000});
  await mock(page,'admin');
@@ -93,4 +119,8 @@ test('admin reports adapt to mobile and preserve filters, chart totals and navig
  await expect(page.getByRole('heading',{name:'റിപ്പോർട്ടുകൾ',exact:true,level:1})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
  await page.screenshot({path:'test-results/admin-reports-mobile-ml.png',fullPage:true});
+ for(const width of [320,390,750]){
+  await page.setViewportSize({width,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ }
 });

@@ -306,3 +306,83 @@
  .admin-malayalam .admin-select{grid-column:span 3}
  .admin-malayalam .admin-select:last-of-type{grid-column:1/-1}
 }
+/* Compact, calm phone layout; larger screens retain the desktop design. */
+@media(max-width:750px){
+ .admin-app{background:#f4f6fa}
+ .admin-topbar{height:72px;padding:0 18px;background:#fff;color:#172b49;box-shadow:none;border-bottom:1px solid #e8edf4;gap:8px}
+ .admin-menu-toggle.MuiIconButton-root,.admin-top-actions .MuiButton-root{color:#62748c}
+ .admin-menu-toggle.MuiIconButton-root{width:44px;height:44px}
+ .admin-brand{gap:8px}
+ .admin-brand img{width:36px;height:36px}
+ .admin-brand strong{color:#0649a5;font-size:21px}
+ .admin-brand span{color:#526580;font-size:10px;letter-spacing:3px}
+ .admin-user-avatar{width:32px;height:32px;font-size:15px;border:0;background:#edf2fc}
+ .admin-language.MuiButton-root{min-width:44px;height:44px}
+ .admin-hero{background:transparent;color:#172b49;padding:26px 20px 24px;overflow:visible}
+ .admin-hero:after,.admin-eyebrow,.admin-page-icon,.admin-page-title p{display:none}
+ .admin-hero-row{align-items:center;flex-wrap:nowrap;gap:12px}
+ .admin-page-title h1{font-size:28px;line-height:1.4;letter-spacing:-.8px;margin:0;overflow-wrap:anywhere}
+ .admin-date{padding:8px 9px;font-size:10px;gap:5px;margin:0;box-shadow:none;border:1px solid #e1e7f0;border-radius:9px;background:white}
+ .admin-date svg{font-size:16px}
+ .admin-content{padding:0 18px calc(105px + env(safe-area-inset-bottom));margin:0 auto}
+ .admin-panel{padding:18px;border:1px solid #e6ebf3;box-shadow:0 3px 12px #17355804;border-radius:20px;margin-bottom:18px}
+ .admin-section-heading h2{font-size:16px;gap:8px}
+ .admin-section-heading h2 svg{font-size:21px}
+ .admin-filters .admin-section-heading{display:grid;grid-template-columns:1fr;margin-bottom:16px;gap:14px}
+ .admin-pdf.MuiButton-root,.admin-malayalam .admin-pdf.MuiButton-root{grid-row:2;width:100%;min-height:44px;border-radius:11px;font-size:13px;background:#f0f5ff;color:#0649a5;box-shadow:none}
+ .admin-periods{gap:4px;padding:4px;background:#f2f5fa;border-radius:12px;margin-bottom:23px}
+ .admin-periods .MuiButton-root{min-height:40px;padding:8px 2px;font-size:12px;background:none;color:#738097;box-shadow:none;border-radius:9px}
+ .admin-periods .MuiButton-root.is-active{background:white;color:#0649a5;box-shadow:0 2px 6px #21375f12}
+ .admin-filter-fields{gap:20px 12px}
+ .admin-select,.admin-malayalam .admin-select{grid-column:span 3}
+ .admin-select:last-of-type,.admin-malayalam .admin-select:last-of-type{grid-column:1/-1}
+ .admin-filter-fields .MuiOutlinedInput-root{min-height:50px;border-radius:12px}
+ .admin-filter-fields .MuiInputBase-input{font-size:16px}
+ .admin-field-icon{font-size:19px!important;margin-right:7px}
+ .admin-apply.MuiButton-root{min-height:46px;font-size:14px;border-radius:12px;background:#0649a5}
+ .admin-stats{gap:12px;margin-bottom:18px}
+ .admin-stat,.admin-stat.green,.admin-stat.red,.admin-stat.purple{display:grid;grid-template-columns:1fr auto;gap:8px;padding:16px;background:#fff;border:1px solid #e6ebf3;border-radius:17px;box-shadow:none;position:relative}
+ .admin-stat-icon{position:absolute;right:13px;top:13px;width:27px;height:27px;border-radius:9px}
+ .admin-stat-icon svg{font-size:17px}
+ .admin-stat>div{grid-column:1/-1}
+ .admin-stat h2{font-size:11px;min-height:31px;padding-right:30px;margin:0;line-height:1.5}
+ .admin-stat strong{font-size:25px;letter-spacing:-.8px;line-height:1.4;margin-top:7px}
+ .admin-stat small{font-size:9px;line-height:1.7;margin-top:5px;color:#8793a5}
+ .admin-breakdown-item>div:first-child{font-size:13px;align-items:flex-start}
+ .admin-breakdown-item>div:first-child>span{overflow-wrap:anywhere;min-width:0}
+ .admin-progress-track{height:6px}
+ .admin-chart-panel{padding:19px;gap:18px}
+ .admin-donut{width:96px;height:96px}
+ .admin-donut>div{width:76px;height:76px}
+ .admin-donut strong{font-size:15px}
+ .admin-chart-legend{border:0;padding:0;min-width:130px;gap:15px}
+ .admin-chart-legend>div{display:grid;grid-template-columns:12px 1fr;gap:5px 7px;font-size:12px}
+ .admin-chart-legend b{grid-column:2;margin:0;font-size:12px}
+ .admin-entries .admin-section-heading{display:block}
+ .admin-range{display:block;text-align:left;max-width:none;font-size:10px;margin:7px 0 0 29px}
+ .admin-entry{background:white;border:1px solid #e6ebf3;padding:16px 14px 7px;border-radius:16px;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px}
+ .admin-entry-info{display:contents}
+ .admin-entry-info h3{grid-column:1;grid-row:1;font-size:14px;margin:0;line-height:1.7}
+ .admin-entry-amount{grid-column:2;grid-row:1;font-size:18px;max-width:130px;overflow-wrap:anywhere;white-space:normal;text-align:right;align-self:start}
+ .admin-entry-info p{grid-column:1/-1;grid-row:2;font-size:11px;margin:3px 0;overflow-wrap:anywhere}
+ .admin-entry-info time{grid-column:1/-1;grid-row:3;font-size:10px;margin-bottom:8px}
+ .admin-entry .admin-payment{grid-column:1;grid-row:4;font-size:10px}
+ .admin-entry-actions{grid-column:2;grid-row:4;padding:0;border:0}
+ .admin-entry-actions .MuiIconButton-root{width:44px;height:44px;padding:10px}
+ .admin-entry-actions svg{font-size:21px}
+ .admin-bottom-nav{padding:7px 10px calc(7px + env(safe-area-inset-bottom));gap:4px;box-shadow:0 -3px 16px #17355805}
+ .admin-bottom-nav button{min-height:54px;border-radius:12px;gap:4px;font-size:10px;line-height:1.6;padding:5px 1px}
+ .admin-bottom-nav svg{font-size:23px}
+ .admin-bottom-nav button.is-active{background:#edf3ff;color:#0649a5}
+ .admin-person-card{border-radius:16px;box-shadow:none}
+ .admin-person-actions{flex-wrap:wrap;gap:8px}
+ .admin-category-list article>div:nth-child(2){min-width:100px;overflow-wrap:anywhere}
+ .admin-category-actions .MuiButton-root,.admin-person-actions .MuiButton-root{min-height:44px}
+ .admin-footer{font-size:10px;color:#9aa5b5;margin-top:22px}
+}
+@media(max-width:380px){
+ .admin-top-actions .admin-user-avatar{display:none}
+ .admin-hero-row{flex-wrap:wrap}
+ .admin-stat{padding:14px 11px}
+ .admin-stat strong{font-size:22px}
+}
