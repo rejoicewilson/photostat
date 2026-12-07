@@ -42,7 +42,7 @@ function App(){
  async function loadActivity(n=0){setLoading(true);try{setActivity(await api('/activity?offset='+n));setOffset(n);}catch(e){setError(e.message);}finally{setLoading(false);}}
  async function action(fn){setBusy(true);setError('');try{await fn();setNotice(t.saved);}catch(e){setError(e.message);}finally{setBusy(false);}}
  async function selectTab(value){setTab(value);if(value==='activity')loadActivity();if(value==='staff')try{setStaff(await api('/staff'));}catch(e){setError(e.message);}}
- function preset(kind){const now=new Date(day()+'T12:00:00Z');let start=day();if(kind==='week'){const days=(now.getUTCDay()+6)%7;now.setUTCDate(now.getUTCDate()-days);start=now.toISOString().slice(0,10);}if(kind==='month')start=day().slice(0,7)+'01';const f={...filters,start,end:day()};setFilters(f);loadEntries(f);}
+ function preset(kind){const now=new Date(day()+'T12:00:00Z');let start=day();if(kind==='week'){const days=(now.getUTCDay()+6)%7;now.setUTCDate(now.getUTCDate()-days);start=now.toISOString().slice(0,10);}if(kind==='month')start=day().slice(0,7)+'-01';const f={...filters,start,end:day()};setFilters(f);loadEntries(f);}
  function openEntry(row){const key='ewaves-draft-'+user.id;let draft={};if(!row)try{draft=JSON.parse(localStorage.getItem(key)||'{}');}catch{}setForm(row?{...row}:{...emptyEntry,...draft});setDialog('entry');}
  function entryChange(key,value){const next={...form,[key]:value};setForm(next);if(!next.id)localStorage.setItem('ewaves-draft-'+user.id,JSON.stringify(next));}
  async function saveDialog(){await action(async()=>{

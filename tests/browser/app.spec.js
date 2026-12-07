@@ -34,6 +34,19 @@ test('redesigned login fits desktop and mobile and toggles password visibility',
   await page.screenshot({path:`test-results/login-${name}.png`,fullPage:true});
  }
 });
+for(const role of ['admin','staff'])test(`${role} month preset sets valid dates and requests the current month`,async({page})=>{
+ await mock(page,role);
+ const monthStart=today.slice(0,7)+'-01';
+ const request=page.waitForRequest(req=>{
+  const url=new URL(req.url());
+  return url.pathname==='/api/entries'&&url.searchParams.get('start')===monthStart&&url.searchParams.get('end')===today;
+ });
+ await page.getByRole('button',{name:'This month',exact:true}).click();
+ await request;
+ await expect(page.getByLabel('From',{exact:true})).toHaveValue(monthStart);
+ await expect(page.getByLabel('To',{exact:true})).toHaveValue(today);
+});
+
 test('admin reports adapt to mobile and preserve filters, chart totals and navigation',async({page})=>{
  await page.setViewportSize({width:1440,height:1000});
  await mock(page,'admin');
