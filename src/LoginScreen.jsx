@@ -11,6 +11,7 @@ import KeyOutlined from '@mui/icons-material/KeyOutlined';
 import ArrowForward from '@mui/icons-material/ArrowForward';
 import brandLogo from '../logo/Red Digital Communication Emblem.png';
 import './login.css';
+import InstallApp from './InstallApp';
 
 export default function LoginScreen({lang, t, login, setLogin, busy, online, onLanguage, onSubmit, onRecover}) {
   const [showPassword, setShowPassword] = useState(false);
@@ -66,6 +67,7 @@ export default function LoginScreen({lang, t, login, setLogin, busy, online, onL
           </Button>
           <Button className="auth-recover" startIcon={<KeyOutlined/>} onClick={onRecover} disabled={busy}>{t.recover}</Button>
           {!online&&<Alert severity="warning">{t.offline}</Alert>}
+          <InstallApp lang={lang}/>
         </form>
       </div>
       <svg className="auth-wave-bottom" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">

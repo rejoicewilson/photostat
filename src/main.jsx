@@ -1,4 +1,7 @@
 import React,{useState,useEffect} from 'react';
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+ window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js', {updateViaCache:'none'}).catch(error=>console.warn('App installation support could not start:',error)));
+}
 import {createRoot} from 'react-dom/client';
 import {ThemeProvider,createTheme,CssBaseline,Button,TextField,MenuItem,Dialog,DialogTitle,DialogContent,DialogActions,Alert,Snackbar,Chip,CircularProgress} from '@mui/material';
 import {ReceiptLong,Dashboard,People,Category,History,Logout,Add,Download,Search,Translate,Storefront} from '@mui/icons-material';
